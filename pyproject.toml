@@ -1,0 +1,23 @@
+[project]
+name = "pe-gate-harness"
+version = "0.1.0"
+description = "PE-Gate: Professional Engineer Gatekeeper Agent Harness for Physical-Engineering's Last Exam (PLE)"
+requires-python = ">=3.11"
+dependencies = [
+    "openai==3.26.1",
+    "websockets==15.0.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "pyyaml>=6.0.2",
+    "matplotlib>=3.10.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+testpaths = ["tests"]
