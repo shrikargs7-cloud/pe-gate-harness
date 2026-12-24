@@ -116,88 +116,96 @@ def load_run_summary(
 
 def draw_fig1_architecture(out_path: pathlib.Path) -> None:
   """Figure 1: Clean publication-quality PE-Gate architecture diagram."""
-  fig, ax = plt.subplots(figsize=(11, 5.2), dpi=220)
-  ax.set_xlim(0, 11)
-  ax.set_ylim(0, 5.2)
+  fig, ax = plt.subplots(figsize=(13.6, 5.8), dpi=220)
+  ax.set_xlim(0, 13.6)
+  ax.set_ylim(0, 5.8)
   ax.axis("off")
 
   ax.text(
-      5.5,
-      4.88,
+      6.8,
+      5.42,
       "PE-Gate: 4-Stage Professional Engineer Gatekeeper Architecture",
       ha="center",
       va="center",
-      fontsize=13.5,
+      fontsize=14.5,
       fontweight="bold",
       color="#0F172A",
   )
 
   stages = [
-      (0.35, 2.35, 2.25, 1.95, "#EFF6FF", "#2563EB", "Stage 1 (R1)\nRevision Ledger",
-       "• Maps 60+ project files\n• Flags Rev/IFC/Superseded\n• Detects solvers & MCP apps\n• 0 LLM tokens"),
-      (2.95, 2.35, 2.25, 1.95, "#F0FDF4", "#16A34A", "Stage 2 (R1)\nContract Planner",
-       "• Read-only inspection\n• Emits contract.json\n• Exact deliverables & paths\n• Hard Safety Gate limits"),
-      (5.55, 2.35, 2.35, 1.95, "#FFFBEB", "#D97706", "Stage 3 (R2)\nVisual & Unit Worker",
-       "• Zero mental math (Python)\n• Tiled PDF/CAD vision crops\n• Full MCP app tool bridge\n• Context compaction"),
-      (8.25, 2.35, 2.40, 1.95, "#FEF2F2", "#DC2626", "Stage 4 (R3)\nAdversarial PE Gate",
-       "• Deterministic Contract Gate\n• Fresh-context Senior PE\n• Independent DCR Python\n• Blocks early exit"),
+      (0.30, 2.55, 2.95, 2.35, "#EFF6FF", "#2563EB", "Stage 1 (R1)\nRevision Ledger",
+       "• Maps 60+ project files\n• Flags Rev / IFC / Superseded\n• Detects solvers & MCP apps\n• Deterministic (0 LLM tokens)"),
+      (3.65, 2.55, 2.95, 2.35, "#F0FDF4", "#16A34A", "Stage 2 (R1)\nContract Planner",
+       "• Read-only file inspection\n• Emits contract.json\n• Exact deliverables & paths\n• Hard Safety Gate limits"),
+      (7.00, 2.55, 3.00, 2.35, "#FFFBEB", "#D97706", "Stage 3 (R2)\nVisual & Unit Worker",
+       "• Zero mental math (Python)\n• Tiled PDF/CAD vision crops\n• Full MCP app tool bridge\n• Context & image compaction"),
+      (10.40, 2.55, 2.95, 2.35, "#FEF2F2", "#DC2626", "Stage 4 (R3)\nAdversarial PE Gate",
+       "• Deterministic Contract Gate\n• Fresh-context Senior PE\n• Independent DCR audit\n• Blocks premature exit"),
   ]
 
   for x, y, w, h, fc, ec, title, body in stages:
     box = patches.FancyBboxPatch(
-        (x, y), w, h, boxstyle="round,pad=0.06,rounding_size=0.12",
+        (x, y), w, h, boxstyle="round,pad=0.05,rounding_size=0.14",
         facecolor=fc, edgecolor=ec, linewidth=2.0,
     )
     ax.add_patch(box)
-    ax.text(x + w / 2, y + h - 0.34, title, ha="center", va="center",
-            fontsize=9.5, fontweight="bold", color=ec)
-    ax.text(x + 0.12, y + h - 0.72, body, ha="left", va="top",
-            fontsize=7.8, color="#1E293B", linespacing=1.35)
+    ax.text(x + w / 2, y + h - 0.42, title, ha="center", va="center",
+            fontsize=10.5, fontweight="bold", color=ec)
+    ax.text(x + 0.16, y + h - 0.90, body, ha="left", va="top",
+            fontsize=8.6, color="#1E293B", linespacing=1.45)
 
-  arrow_kw = dict(arrowstyle="-|>,head_width=0.25,head_length=0.4", lw=1.8, color="#334155")
-  for x1, x2 in [(2.66, 2.89), (5.26, 5.49), (7.96, 8.19)]:
-    ax.annotate("", xy=(x2, 3.32), xytext=(x1, 3.32), arrowprops=arrow_kw)
+  arrow_kw = dict(arrowstyle="-|>,head_width=0.28,head_length=0.45", lw=2.0, color="#334155")
+  for x1, x2 in [(3.32, 3.58), (6.67, 6.93), (10.07, 10.33)]:
+    ax.annotate("", xy=(x2, 3.72), xytext=(x1, 3.72), arrowprops=arrow_kw)
 
-  # Repair feedback loop
+  # Repair feedback loop curving cleanly BELOW Stage 4 -> Stage 3
   ax.annotate(
       "",
-      xy=(6.72, 2.28),
-      xytext=(9.45, 2.28),
+      xy=(8.50, 2.47),
+      xytext=(11.88, 2.47),
       arrowprops=dict(
-          arrowstyle="-|>,head_width=0.25,head_length=0.4",
-          connectionstyle="arc3,rad=0.28",
-          lw=1.8,
+          arrowstyle="-|>,head_width=0.28,head_length=0.45",
+          connectionstyle="arc3,rad=-0.26",
+          lw=2.0,
           color="#DC2626",
           linestyle="--",
       ),
   )
   ax.text(
-      8.08,
-      1.42,
+      10.19,
+      1.62,
       "CRITICAL Fail / Missing Deliverable / #REF!\nTargeted Repair Loop (up to 2 rounds)",
       ha="center",
       va="center",
-      fontsize=8.0,
+      fontsize=8.8,
       fontweight="bold",
       color="#B91C1C",
   )
 
   # Shared runtime foundation bar
   base = patches.FancyBboxPatch(
-      (0.35, 0.25), 10.30, 0.80, boxstyle="round,pad=0.05,rounding_size=0.10",
-      facecolor="#F8FAFC", edgecolor="#64748B", linewidth=1.4,
+      (0.30, 0.25), 13.05, 0.92, boxstyle="round,pad=0.05,rounding_size=0.12",
+      facecolor="#F8FAFC", edgecolor="#64748B", linewidth=1.6,
   )
   ax.add_patch(base)
   ax.text(
-      5.5,
-      0.65,
-      "Shared Per-Session Async Runtime (serve.py + taskbridge.py):  12+ Concurrent Tasks  |  "
-      "Streaming + Claude Caching + Gemini Thought Signatures  |  MCP Bridge  |  Telemetry JSONL",
+      6.825,
+      0.88,
+      "Shared Per-Session Async Runtime (serve.py + taskbridge.py)",
       ha="center",
       va="center",
-      fontsize=8.1,
-      color="#334155",
+      fontsize=9.6,
+      color="#0F172A",
       fontweight="bold",
+  )
+  ax.text(
+      6.825,
+      0.50,
+      "12+ Concurrent Isolated Sessions   |   Streaming + Claude Cache Breakpoints + Gemini Thought Signatures   |   MCP Bridge   |   Telemetry JSONL",
+      ha="center",
+      va="center",
+      fontsize=8.6,
+      color="#334155",
   )
 
   fig.tight_layout()
