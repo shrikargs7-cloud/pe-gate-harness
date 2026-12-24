@@ -1,6 +1,6 @@
 # PE-Gate: Professional Engineer Gatekeeper Harness for Physical-Engineering's Last Exam
 
-- **Repository:** `https://github.com/<your-username>/pe-gate-harness` *(Apache 2.0)*
+- **Repository:** `https://github.com/shrikargs7-cloud/pe-gate-harness` *(Apache 2.0)*
 - **Submitted Commit SHA:** `[FILL: 40-char output of git rev-parse HEAD]`
 - **Submitted Model (`submission.yaml`):** `[FILL: e.g. google-cloud/claude-opus-5-5]`
 - **Headline Dev Results (29 tasks):**
